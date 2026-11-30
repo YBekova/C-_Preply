@@ -1,21 +1,31 @@
 using C__Preply;
 
-var intBox = new Box<int>(10);
-var stringBox = new Box<string>("Hello");
-var doubleBox = new Box<double>(3.14);
-var boolBox = new Box<bool>(true);
-
-var first = new Box<int>(3);
-var second = new Box<int>(10);
-
-var test = new Box<List<int>>([1, 2, 3, 4, 5]);
-
-first.Replace(20);
-test.Replace([5, 4, 3, 2, 1]);
-
 var testBox = new Box<TestCase>(new TestCase("Test"));
-
 Console.WriteLine(testBox.Value.Name);
 
+var testCase = new TestCase("Text");
+var testSuite = new TestSuite("TestSuite");
 
+// testBox.PrintName(testCase);
+// testBox.PrintName(testSuite);
+// testBox.PrintName(testBox);
 
+var list = new List<Box<TestCase>>
+{
+    testBox,
+    new(new TestCase("New Test V2"))
+};
+
+foreach (var box in list)
+{
+    Console.WriteLine(box.Value.Name);
+}
+
+var dict = new Dictionary<int, string>
+{
+    {1, "Test"},
+    {2, "New Test"},
+    {3, "Failed test"}
+};
+
+Console.WriteLine(dict[1]);

@@ -1,6 +1,6 @@
 namespace C__Preply;
 
-class TestCase
+class TestCase : INamed
 {
     public string Name { get; }
  
