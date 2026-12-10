@@ -32,6 +32,9 @@ public class BugTracker
         {
             throw new ArgumentException($"Bug with id {bug.Id} already exists!");
         }
+        
+        bugReports.Add(bug.Id, bug);
+        
     }
 
     public BugReport? FindBug(string id)
