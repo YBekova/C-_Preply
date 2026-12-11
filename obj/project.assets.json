@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 3,
   "targets": {
     "net10.0": {}
   },
@@ -8,19 +8,19 @@
     "net10.0": []
   },
   "packageFolders": {
-    "/Users/yerkezhantumanova/.nuget/packages/": {}
+    "/Users/user/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/yerkezhantumanova/RiderProjects/C-_Preply/C-_Preply.csproj",
+      "projectUniqueName": "/Users/user/RiderProjects/Test1/C#_Preply/C-_Preply/C-_Preply.csproj",
       "projectName": "C-_Preply",
-      "projectPath": "/Users/yerkezhantumanova/RiderProjects/C-_Preply/C-_Preply.csproj",
-      "packagesPath": "/Users/yerkezhantumanova/.nuget/packages/",
-      "outputPath": "/Users/yerkezhantumanova/RiderProjects/C-_Preply/obj/",
+      "projectPath": "/Users/user/RiderProjects/Test1/C#_Preply/C-_Preply/C-_Preply.csproj",
+      "packagesPath": "/Users/user/.nuget/packages/",
+      "outputPath": "/Users/user/RiderProjects/Test1/C#_Preply/C-_Preply/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/yerkezhantumanova/.nuget/NuGet/NuGet.Config"
+        "/Users/user/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
@@ -45,7 +45,7 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.400"
+      "SdkAnalysisLevel": "10.0.100"
     },
     "frameworks": {
       "net10.0": {
@@ -67,7 +67,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/Users/yerkezhantumanova/.dotnet/sdk/10.0.401/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.100/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

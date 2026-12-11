@@ -2,9 +2,9 @@ namespace C__Preply;
 
 public class BugTracker
 {
-    private Dictionary<string, BugReport>  bugReports = new Dictionary<string, BugReport>(StringComparer.OrdinalIgnoreCase);
+    private Dictionary<string, BugReport> bugReports = new (StringComparer.OrdinalIgnoreCase);
 
-    private HashSet<string> admissibleSeverity = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    private HashSet<string> admissibleSeverity = new(StringComparer.OrdinalIgnoreCase)
     {
         "Low",
         "Medium",
@@ -28,39 +28,29 @@ public class BugTracker
             throw new ArgumentException("Invalid severity!");
         }
 
-        if (bugReports.ContainsKey(bug.Id))
+        if (!bugReports.TryAdd(bug.Id, bug))
         {
             throw new ArgumentException($"Bug with id {bug.Id} already exists!");
         }
-        
-        bugReports.Add(bug.Id, bug);
-        
     }
 
     public BugReport? FindBug(string id)
     {
-        if (bugReports.TryGetValue(id, out BugReport? bug))
+        if (bugReports.TryGetValue(id, out var bug))
         {
             return bug;
         }
         
         return null;
-        
     }
 
-    public bool RemoveBug(string id)
-    {
-        return bugReports.Remove(id);
-    }
+    public bool RemoveBug(string id) => bugReports.Remove(id);
 
-    public ICollection<BugReport> GetAllBugs()
-    {
-        return bugReports.Values;
-    }
+    public List<BugReport> GetAllBugs() => bugReports.Values.ToList();
 
     public Dictionary<string, int> GetStatistics()
     {
-        Dictionary<string, int> statistics = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+        var statistics = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
         {
             {"Low", 0 },
             {"Medium", 0 },

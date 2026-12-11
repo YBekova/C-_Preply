@@ -11,7 +11,7 @@ while (true)
     Console.WriteLine("0. Exit");
     
     Console.Write("Choose on option: ");
-    string choice = Console.ReadLine();
+    var choice = Console.ReadLine();
 
     try
     {
@@ -20,24 +20,24 @@ while (true)
         {
             case "1":
                 Console.Write("Enter the bug id: ");
-                string id = Console.ReadLine() ?? "";
+                var id = Console.ReadLine() ?? "";
                 
                 Console.Write("Enter the bug title: ");
-                string title = Console.ReadLine() ?? "";
+                var title = Console.ReadLine() ?? "";
                 
                 Console.Write("Enter the bug severity: ");
-                string severity = Console.ReadLine() ?? "";
+                var severity = Console.ReadLine() ?? "";
                 
-                BugReport bugReport = new BugReport(id, title, severity);
+                var bugReport = new BugReport(id, title, severity);
                 tracker.AddBug(bugReport);
                 Console.WriteLine("\nBug added successfully");
                 break;
 
             case "2":
                 Console.Write("Enter the bug id: ");
-                string bugId = Console.ReadLine() ?? "";
+                var bugId = Console.ReadLine() ?? "";
                 
-                BugReport? foundBug = tracker.FindBug(bugId);
+                var foundBug = tracker.FindBug(bugId);
 
                 if (foundBug == null)
                 {
@@ -51,10 +51,10 @@ while (true)
 
             case "3":
                 Console.Write("Enter the bug id: ");
-                string removeId = Console.ReadLine() ?? "";
-                bool removed = tracker.RemoveBug(removeId);
+                var removeId = Console.ReadLine() ?? "";
+                var isRemovedSuccessfully = tracker.RemoveBug(removeId);
 
-                if (removed == true)
+                if (isRemovedSuccessfully)
                 {
                     Console.WriteLine("Bug removed successfully");
                 }
@@ -72,7 +72,7 @@ while (true)
                 }
                 else
                 {
-                    foreach (BugReport bug in allBugs)
+                    foreach (var bug in allBugs)
                     {
                         Console.WriteLine($"Bug ID: {bug.Id}, Title: {bug.Title}, Severity: {bug.Severity}");
                     }
@@ -80,7 +80,7 @@ while (true)
                 break;
 
             case "5":
-                Dictionary<string, int> statistics = tracker.GetStatistics();
+                var statistics = tracker.GetStatistics();
 
                 foreach (var kvp in statistics)
                 {

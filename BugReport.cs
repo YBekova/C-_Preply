@@ -12,5 +12,4 @@ public class BugReport
         Title = title;
         Severity = severity;
     }
-    
 }
