@@ -40,7 +40,20 @@ var failedSlowList2 = tests
 // using source list 2, few where
 var failedSlowList3 = tests
     .Where(test => !test.IsPassed)
-    .Where(test => test.DurationSeconds > 2)
+    .Where(test => test.DurationSeconds >= 2)
     .ToList();
 
+tests.RemoveAt(tests.Count - 1);
+
+Console.WriteLine(failedSlowList3.Count);
+
+
+
+// var countFailedSlowList = tests
+//     .Any(test => !test.IsPassed && test.DurationSeconds > 2);
+//  
+// Console.WriteLine(countFailedSlowList);
+
+
 bool IsFailed(TestResult test) => !test.IsPassed;
+
