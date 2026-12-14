@@ -25,11 +25,11 @@ void ShowProductInfo(List<Product> products)
 
     foreach (var product in products)
     {
-        Console.WriteLine($"Name: {product.Name}" +
-                          $"Brand: {product.Brand}" +
-                          $"Price: {product.Price}" +
-                          $"Stock left: {product.StockQuantity}" +
-                          $"Price: {product.Price}");
+        Console.WriteLine($"Name: {product.Name}, " +
+                          $"Brand: {product.Brand}, " +
+                          $"Price: {product.Price}, " +
+                          $"Stock left: {product.StockQuantity}, " +
+                          $"Price: {product.Price}. ");
     }
 }
 
@@ -47,7 +47,7 @@ ShowProductInfo(cheaplaptops);
 
 Console.WriteLine("\n3. Products with rating 4 and above and discount: ");
 List<Product> discountAndRatingproducts = products
-    .Where(product => product.Rating >= 5 && 
+    .Where(product => product.Rating >= 4 && 
                       product.HasDiscount == true)
     .ToList();
 
@@ -100,7 +100,7 @@ List<Product> lowStockProducts = products
     .Where(product => (product.Category == "Smartphone" ||
                        product.Category == "Monitor") &&
                       product.StockQuantity < 5 &&
-                      product.StockQuantity > 0)
+                      product.StockQuantity >= 0)
     .ToList();
 
 ShowProductInfo(lowStockProducts);
