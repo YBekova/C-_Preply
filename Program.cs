@@ -100,7 +100,7 @@ List<Product> lowStockProducts = products
     .Where(product => (product.Category == "Smartphone" ||
                        product.Category == "Monitor") &&
                       product.StockQuantity < 5 &&
-                      product.StockQuantity >= 0)
+                      product.StockQuantity > 0)
     .ToList();
 
 ShowProductInfo(lowStockProducts);
