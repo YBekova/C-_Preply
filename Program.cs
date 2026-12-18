@@ -36,7 +36,7 @@ void ShowAllCourses(List<Course> courses)
 
 Console.WriteLine("Available courses for beginners:");
 
-List<Course> beginnerCourseAvailable = courses
+var beginnerCourseAvailable = courses
     .Where(x => x.Level == "Beginner" && x.IsAvailable)
     .OrderBy(x => x.Price)
     .ToList();
@@ -52,8 +52,8 @@ if (!courses.Any(x => x.Category.Equals(category, StringComparison.OrdinalIgnore
 }
 else
 {
-    List<Course> sortedByRating = courses
-        .Where(x => x.Category.Equals(category, StringComparison.OrdinalIgnoreCase))
+    var sortedByRating = courses
+        .Where(x => string.Equals(x.Category, category, StringComparison.CurrentCultureIgnoreCase))
         .OrderByDescending(x => x.Rating)
         .ThenBy(x => x.Price)
         .ToList();
@@ -61,31 +61,32 @@ else
     ShowAllCourses(sortedByRating);
 }
 
+
+
 Console.Write("Enter your budget for the course: ");
-if (!decimal.TryParse(Console.ReadLine(), out var budget) || budget < 0)
+var tryParseBudget = decimal.TryParse(Console.ReadLine(), out var budget);
+if (!tryParseBudget || budget < 0)
 {
     Console.WriteLine("Invalid budget!");
-    
+    return;
 }
-else
+
+
+Console.Write("Enter maximum duration in hours: ");
+var tryParseDuration = int.TryParse(Console.ReadLine(), out var maxDuration);
+if (!tryParseDuration || maxDuration <= 0)
 {
-    Console.Write("Enter maximum duration in hours: ");
-
-    if (!int.TryParse(Console.ReadLine(), out var maxDuration) || maxDuration <= 0)
-    {
-        Console.WriteLine("Invalid duration!");
-    }
-    else
-    {
-        List<Course> sortByBudget = courses
-            .Where(x => x.Price <= budget &&
-                        x.DurationHours <= maxDuration &&
-                        x.IsAvailable)
-            .ToList();
-
-        ShowAllCourses(sortByBudget);
-    }
+    Console.WriteLine("Invalid duration!");
+    return;
 }
+
+var sortByBudget = courses
+    .Where(x => x.Price <= budget &&
+                x.DurationHours <= maxDuration &&
+                x.IsAvailable)
+    .ToList();
+
+ShowAllCourses(sortByBudget);
 
 Console.Write("Find course by ID: ");
 if (!int.TryParse(Console.ReadLine(), out var id))
@@ -94,17 +95,11 @@ if (!int.TryParse(Console.ReadLine(), out var id))
 }
 else
 {
-    Course? found = courses
+    var found = courses
         .FirstOrDefault(x => x.Id == id);
 
-    if (found is null)
-    {
-        Console.WriteLine("Course not found!");
-    }
-    else
-    {
-        ShowAllCourses(new List<Course> {found});
-    }
+    if (found is null) Console.WriteLine("Course not found!");
+    else ShowAllCourses([ found ]);
 }
 
 Console.Write("Show cheapest course, enter category (Programming, Design, Testing): ");
@@ -117,7 +112,7 @@ if (!courses.Any(x => x.Category.Equals(
 }
 else
 {
-    Course? cheapestCourse = courses
+    var cheapestCourse = courses
         .Where(x => x.Category.Equals(selectedCategory,
                         StringComparison.OrdinalIgnoreCase)
                     && x.IsAvailable)
@@ -131,7 +126,7 @@ else
     }
     else
     {
-        ShowAllCourses(new List<Course> { cheapestCourse });
+        ShowAllCourses([cheapestCourse]);
     }
 }
 
